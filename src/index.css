@@ -1,0 +1,55 @@
+@import "tailwindcss";
+body {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #fff;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+.movies-grid {
+  display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+.movie-info {
+  position: absolute;
+  bottom: -300px;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.6);
+  transition: 0.3s ease;
+}
+
+.movie-card:hover .movie-info {
+  bottom: 0;
+}
+
+.movie-actions {
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.movie-actions::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+ input::placeholder {
+    font-size: 13px;
+
+  }
+  .movies-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  .movie-info {
+    padding: 5px;
+  }
+}

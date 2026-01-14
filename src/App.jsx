@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-// import MovieList from "./Movielist.jsx";
+
 import MovieList from "./Movielist";
 
 export default function App() {
@@ -11,10 +11,13 @@ export default function App() {
 
   const BASE_URL = "https://api.themoviedb.org/3";
   // const upcoming_URL = `https://api.themoviedb.org/3/movie/upcoming`;
-  const TOKEN =
-    "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJjYThhZDE2NzY5Yzk1ZWVjYWUzYmJmZjNlMTA1NjBjMCIsIm5iZiI6MTc2Nzc3MzU0Ny43NjYsInN1YiI6IjY5NWUxNTZiM2JiN2JjNzA3OTQxNTk2NCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.40PL9P1QZVXJN-HEe4Hmwi5VqISgDDlOSDB6P9fSWPE";
-
-  const handleFilterClick = async (filter, pageNumber = 1) => {
+  const TOKEN = import.meta.env.VITE_API_KEY;
+    
+  const handleFilterClick = async (
+    filter,
+    pageNumber = 1,
+    useSearch = false
+  ) => {
     if (pageNumber === 1) {
       setLoading(true);
     }
@@ -24,7 +27,7 @@ export default function App() {
 
     let url = "";
 
-    if (search.trim() !== "") {
+    if (useSearch) {
       url = `${BASE_URL}/search/movie?query=${search}&page=${pageNumber}`;
     } else if (filter === "popular") {
       url = `${BASE_URL}/movie/popular?page=${pageNumber}`;
@@ -57,10 +60,16 @@ export default function App() {
 
     setLoading(false);
   };
-
   useEffect(() => {
-    handleFilterClick("popular");
-  }, [search]);
+    handleFilterClick("popular", 1,false);
+  }, []);
+
+ useEffect(() => {
+   if (search.trim() !== "") {
+     setPage(1);
+     handleFilterClick(activeBtn, 1, true); 
+   }
+ }, [search]);
 
   return (
     <div className="max-w-7xl mx-auto mt-6 px-5 text-white">
@@ -89,15 +98,16 @@ export default function App() {
             <button
               key={item}
               onClick={() => {
+                setSearch("");
                 setPage(1);
-                handleFilterClick(item, 1);
+                handleFilterClick(item, 1,false);
               }}
               className={`px-6 py-2 rounded-full text-sm cursor-pointer transition-all
-          ${
-            activeBtn === item
-              ? "bg-gradient-to-r from-[#ff8a00] to-[#e52e71] font-semibold"
-              : "bg-white/10 hover:bg-white/20"
-          }`}
+        ${
+          activeBtn === item
+            ? "bg-gradient-to-r from-[#ff8a00] to-[#e52e71] font-semibold"
+            : "bg-white/10 hover:bg-white/20"
+        }`}
             >
               {item.replace("_", " ").toUpperCase()}
             </button>
@@ -112,7 +122,7 @@ export default function App() {
   sm:grid-cols-2
   md:grid-cols-3
   lg:grid-cols-4
-  gap-8"
+  gap-6"
       >
         {loading ? (
           <p className="col-span-full text-center">Loading movies...</p>

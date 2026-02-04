@@ -6,7 +6,7 @@ export default function MovieSkeleton({ count = 8 }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-xl aspect-[2/3]  overflow-hidden bg-white/10 flex flex-col shadow-lg"
+          className="rounded-xl aspect-2/3  overflow-hidden bg-white/10 flex flex-col shadow-lg"
         >
           {/* Poster Skeleton */}
           <Skeleton

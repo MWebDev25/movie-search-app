@@ -6,7 +6,7 @@ export default function App() {
   const [movies, setMovies] = useState([]);
   const [search, setSearch] = useState("");
   const [activeBtn, setActivebtn] = useState("popular");
-  const [loading, setLoading] = useState(false); // start true to see skeleton
+  const [loading, setLoading] = useState(true); 
   const [page, setPage] = useState(1);
 
   const BASE_URL = "https://api.themoviedb.org/3";
